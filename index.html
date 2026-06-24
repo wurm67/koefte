@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kofte Haus – Espelkamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #CC0000;
+    --red-dark: #990000;
+    --black: #0A0A0A;
+    --card: #141414;
+    --card2: #1C1C1C;
+    --white: #F0EFEA;
+    --muted: #999890;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(204,0,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-slash {
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--red);
+    margin: 0 auto 2rem;
+    transform: skewX(-15deg);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    color: var(--white);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: inline-flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    transform: skewX(-4deg);
+  }
+
+  .btn-primary:hover { background: var(--red-dark); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(240,239,234,0.3);
+    transform: skewX(-4deg);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--white);
+    background: rgba(240,239,234,0.06);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 3px;
+    background: var(--red);
+    transform: skewX(-15deg);
+    flex-shrink: 0;
+  }
+
+  .section-label span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 3rem;
+  }
+
+  /* SERVICE OPTIONS */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .service-item {
+    background: var(--card);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    color: var(--red);
+  }
+
+  .service-item h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+  }
+
+  .service-item p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .no-delivery {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: rgba(204,0,0,0.04);
+    border-left: 3px solid var(--red);
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* MENU */
+  .menu-section { background: var(--card); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .menu-item {
+    background: var(--black);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .menu-item:hover { background: var(--card2); }
+
+  .menu-category {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.4rem;
+  }
+
+  .menu-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .menu-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .menu-note {
+    margin-top: 2rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    border-top: 3px solid var(--red);
+  }
+
+  .stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1rem;
+  }
+
+  .star {
+    width: 14px;
+    height: 14px;
+    background: var(--red);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    color: var(--white);
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* HOURS + CONTACT */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  @media (max-width: 680px) {
+    .info-grid { grid-template-columns: 1fr; }
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+
+  .info-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.88rem;
+  }
+
+  .hours-row:last-child { border-bottom: none; }
+
+  .hours-row .day { color: var(--muted); }
+  .hours-row .time { color: var(--white); font-weight: 500; }
+
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .contact-row:last-child { border-bottom: none; }
+
+  .contact-label {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    min-width: 90px;
+    margin-top: 0.15rem;
+  }
+
+  .contact-val { color: var(--white); }
+  .contact-val a { color: var(--white); text-decoration: none; border-bottom: 1px solid var(--border); }
+  .contact-val a:hover { border-color: var(--white); }
+
+  /* MAP EMBED PLACEHOLDER */
+  .map-wrap {
+    margin-top: 3rem;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    height: 280px;
+  }
+
+  .map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(1) invert(0.9) contrast(0.85);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-brand span { color: var(--red); }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* LEGAL SECTIONS */
+  .legal-section {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+  }
+
+  .legal-content {
+    max-width: 760px;
+  }
+
+  .legal-content h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.03em;
+    margin: 2rem 0 0.5rem;
+    color: var(--white);
+  }
+
+  .legal-content h3:first-child { margin-top: 0; }
+
+  .legal-content p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    line-height: 1.7;
+  }
+
+  .legal-content a {
+    color: var(--white);
+  }
+
+  /* COOKIE BANNER */
+  #cookie-banner {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 200;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  #cookie-banner p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    max-width: 700px;
+    flex: 1;
+  }
+
+  #cookie-banner p a { color: var(--white); }
+
+  .cookie-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .cookie-accept {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 0.55rem 1.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transform: skewX(-4deg);
+  }
+
+  .cookie-decline {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.55rem 1.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  .cookie-decline:hover { color: var(--white); border-color: rgba(255,255,255,0.3); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: clamp(3rem, 18vw, 6rem); }
+  }
+
+  /* DIVIDER */
+  .slash-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 auto 4rem;
+    width: fit-content;
+  }
+
+  .slash-divider span {
+    display: block;
+    height: 3px;
+    background: var(--red);
+    transform: skewX(-15deg);
+  }
+
+  .slash-divider span:nth-child(1) { width: 40px; }
+  .slash-divider span:nth-child(2) { width: 12px; opacity: 0.5; }
+  .slash-divider span:nth-child(3) { width: 6px; opacity: 0.25; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Kofte<span>Haus</span></a>
+  <ul class="nav-links">
+    <li><a href="#angebot">Speisekarte</a></li>
+    <li><a href="#bewertungen">Bewertungen</a></li>
+    <li><a href="#info">Kontakt</a></li>
+    <li><a href="#datenschutz">Datenschutz</a></li>
+    <li><a href="#impressum">Impressum</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <span class="hero-slash"></span>
+  <h1>Kofte<em>Haus</em></h1>
+  <p class="hero-sub">Frisch. Herzhaft. Espelkamp.</p>
+  <div class="hero-cta">
+    <a href="#angebot" class="btn btn-primary">Speisekarte</a>
+    <a href="#info" class="btn btn-outline">Kontakt & Anfahrt</a>
+  </div>
+</section>
+
+<!-- SERVICE OPTIONS -->
+<section id="service" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-label"><span>Serviceoptionen</span></div>
+    <h2 class="section-title">Wie Sie bestellen</h2>
+    <div class="service-grid">
+      <div class="service-item">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <h3>Vor Ort essen</h3>
+        <p>Geniessen Sie Ihre Mahlzeit direkt bei uns im Restaurant.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </span>
+        <h3>Mitnahme</h3>
+        <p>Bestellen und direkt mitnehmen – schnell und frisch zubereitet.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+        <h3>Vorbestellung</h3>
+        <p>Rufen Sie uns an und bestellen Sie Ihre Wunschgerichte im Voraus.</p>
+      </div>
+    </div>
+    <p class="no-delivery">Bitte beachten: Kein Lieferservice. Bestellungen sind nur zur Abholung oder zum Essen vor Ort erhaltlich.</p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="angebot">
+  <div class="container">
+    <div class="section-label"><span>Unsere Speisekarte</span></div>
+    <h2 class="section-title">Frisch zubereitet</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <p class="menu-category">Klassiker</p>
+        <h3 class="menu-name">Kofte Durum</h3>
+        <p class="menu-desc">Hausgemachte gegrillte Kofte im duftenden Fladenbrot mit frischem Gemuese und Sosse nach Wahl.</p>
+      </div>
+      <div class="menu-item">
+        <p class="menu-category">Klassiker</p>
+        <h3 class="menu-name">Kofte Teller</h3>
+        <p class="menu-desc">Gegrillte Kofte mit Beilage, Salat und frischem Brot – der vollstandige Teller.</p>
+      </div>
+      <div class="menu-item">
+        <p class="menu-category">Vom Grill</p>
+        <h3 class="menu-name">Lahmacun</h3>
+        <p class="menu-desc">Dunnes Fladenbrot mit gewurztem Hackfleisch, Paprika und frischen Kraeutern.</p>
+      </div>
+      <div class="menu-item">
+        <p class="menu-category">Vom Grill</p>
+        <h3 class="menu-name">Vegane Gozleme</h3>
+        <p class="menu-desc">Knusprige gefullte Teigtasche mit saisonalem Gemuese, pflanzlichem Kaese und Kraeuter-Dip.</p>
+      </div>
+      <div class="menu-item">
+        <p class="menu-category">Beilage</p>
+        <h3 class="menu-name">Ezme</h3>
+        <p class="menu-desc">Frisch zubereiteter wurziger Tomaten-Paprika-Dip, perfekt zum Dippen oder als Beilage.</p>
+      </div>
+      <div class="menu-item">
+        <p class="menu-category">Getraenke</p>
+        <h3 class="menu-name">Ayran</h3>
+        <p class="menu-desc">Erfrischend kuehles Joghurtgetraenk – der klassische Begleiter zu jedem Gericht.</p>
+      </div>
+    </div>
+    <p class="menu-note">Die Speisekarte kann saisonale Anpassungen enthalten. Fragen Sie uns gern nach Allergenen und Inhaltsstoffen.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="bewertungen">
+  <div class="container">
+    <div class="section-label"><span>Bewertungen</span></div>
+    <h2 class="section-title">Was Gaste sagen</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <p class="review-text">Heute zur Eroeffnung im Kofte Haus gewesen und absolut begeistert. Das Essen war super lecker, alles wurde frisch zubereitet und man merkt sofort die hohe Qualitaet der Zutaten. Der Service war hervorragend – sehr freundliche und aufmerksame Mitarbeiter, die sich wirklich um die Gaeste kuemmern. Die Atmosphaere war angenehm und man fuehlt sich direkt willkommen. Klare Weiterempfehlung von mir – ich komme auf jeden Fall wieder.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <p class="review-text">Top Empfehlung. Freundlich, frisch und lecker. Weiter so, ich komme wieder.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <p class="review-text">Absolut lecker und empfehlenswert. Hier stimmt einfach alles – von der Qualitat der Zutaten bis hin zum herzlichen Service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info" style="background: var(--card); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-label"><span>Kontakt & Oeffnungszeiten</span></div>
+    <h2 class="section-title">Finden Sie uns</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Oeffnungszeiten</h3>
+        <div class="hours-row"><span class="day">Montag</span><span class="time">11:00 – 20:00</span></div>
+        <div class="hours-row"><span class="day">Dienstag</span><span class="time">11:00 – 20:00</span></div>
+        <div class="hours-row"><span class="day">Mittwoch</span><span class="time">11:00 – 20:00</span></div>
+        <div class="hours-row"><span class="day">Donnerstag</span><span class="time">11:00 – 20:00</span></div>
+        <div class="hours-row"><span class="day">Freitag</span><span class="time">11:00 – 20:00</span></div>
+        <div class="hours-row"><span class="day">Samstag</span><span class="time">11:00 – 20:00</span></div>
+        <div class="hours-row"><span class="day">Sonntag</span><span class="time">11:00 – 20:00</span></div>
+      </div>
+      <div class="info-card">
+        <h3>Kontakt</h3>
+        <div class="contact-row">
+          <span class="contact-label">Adresse</span>
+          <span class="contact-val">Wilhelm-Kern-Platz 4<br>32339 Espelkamp</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Telefon</span>
+          <span class="contact-val"><a href="tel:+4915737309507">01573 7309507</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Service</span>
+          <span class="contact-val">Vor Ort, Mitnahme & Abholung<br><small style="color: var(--muted); font-size: 0.78rem;">Kein Lieferservice</small></span>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        loading="lazy"
+        allowfullscreen
+        src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=Wilhelm-Kern-Platz+4,+32339+Espelkamp">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- DATENSCHUTZ -->
+<section class="legal-section" id="datenschutz">
+  <div class="container">
+    <div class="section-label"><span>Rechtliches</span></div>
+    <h2 class="section-title">Datenschutzerklarung</h2>
+    <div class="legal-content">
+      <h3>1. Verantwortliche Stelle</h3>
+      <p>Verantwortlich fur die Verarbeitung personenbezogener Daten auf dieser Website ist: Kofte Haus, Wilhelm-Kern-Platz 4, 32339 Espelkamp, Telefon: 01573 7309507.</p>
+
+      <h3>2. Erhebung und Speicherung personenbezogener Daten</h3>
+      <p>Beim Besuch dieser Website werden durch den Webserver automatisch Zugriffsdaten gespeichert (sogenannte Server-Logfiles). Dazu gehoren: Browsertyp und -version, verwendetes Betriebssystem, Referrer-URL, Hostname des zugreifenden Rechners, Uhrzeit der Serveranfrage sowie IP-Adresse. Diese Daten werden nicht mit anderen Datenquellen zusammengefuhrt und dienen ausschliesslich der technischen Bereitstellung der Website.</p>
+
+      <h3>3. Cookies</h3>
+      <p>Diese Website verwendet Cookies. Cookies sind kleine Textdateien, die auf Ihrem Endgerat gespeichert werden. Wir setzen ausschliesslich technisch notwendige Cookies ein, um die Funktionalitat der Website zu gewahrleisten (z.B. das Speichern Ihrer Cookie-Einwilligung). Diese Cookies werden ohne Ihre gesonderte Einwilligung gesetzt, da sie fur den Betrieb der Website unverzichtbar sind.</p>
+      <p>Sie konnen Cookies in Ihrem Browser jederzeit loschen oder deaktivieren. Bitte beachten Sie, dass dies die Funktionsfahigkeit der Website beeintrachtigen kann.</p>
+
+      <h3>4. Google Maps</h3>
+      <p>Diese Website verwendet Google Maps zur Darstellung einer interaktiven Karte. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Zur Nutzung von Google Maps ist es notwendig, Ihre IP-Adresse zu speichern. Diese Informationen werden in der Regel an einen Server von Google in den USA ubertragen und dort gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen zum Umgang mit Nutzerdaten finden Sie in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklarung von Google</a>.</p>
+
+      <h3>5. Ihre Rechte</h3>
+      <p>Sie haben gegenuber uns folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten: Recht auf Auskunft, Recht auf Berichtigung oder Loschung, Recht auf Einschrankung der Verarbeitung, Recht auf Widerspruch gegen die Verarbeitung sowie Recht auf Datenuebertragbarkeit. Ausserdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehorde uber die Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren.</p>
+
+      <h3>6. Kontakt</h3>
+      <p>Bei Fragen zur Erhebung, Verarbeitung oder Nutzung Ihrer personenbezogenen Daten wenden Sie sich bitte an: Kofte Haus, Wilhelm-Kern-Platz 4, 32339 Espelkamp, Telefon: 01573 7309507.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPRESSUM -->
+<section class="legal-section" id="impressum" style="border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-label"><span>Rechtliches</span></div>
+    <h2 class="section-title">Impressum</h2>
+    <div class="legal-content">
+      <h3>Angaben gema§ § 5 TMG</h3>
+      <p>Kofte Haus<br>Wilhelm-Kern-Platz 4<br>32339 Espelkamp</p>
+
+      <h3>Kontakt</h3>
+      <p>Telefon: <a href="tel:+4915737309507">01573 7309507</a></p>
+
+      <h3>Verantwortlich fur den Inhalt nach § 55 Abs. 2 RStV</h3>
+      <p>Kofte Haus, Wilhelm-Kern-Platz 4, 32339 Espelkamp</p>
+
+      <h3>Haftung fur Inhalte</h3>
+      <p>Als Diensteanbieter sind wir gemas § 7 Abs. 1 TMG fur eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, ubermittelte oder gespeicherte fremde Informationen zu uberwachen oder nach Umstanden zu forschen, die auf eine rechtswidrige Tatigkeit hinweisen.</p>
+
+      <h3>Haftung fur Links</h3>
+      <p>Unser Angebot enthalt Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb konnen wir fur diese fremden Inhalte auch keine Gewahr ubernehmen. Fur die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+
+      <h3>Urheberrecht</h3>
+      <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfaltigung, Bearbeitung, Verbreitung und jede Art der Verwertung ausserhalb der Grenzen des Urheberrechtes bedurfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">Kofte<span>Haus</span></div>
+      <div class="footer-links">
+        <a href="#angebot">Speisekarte</a>
+        <a href="#bewertungen">Bewertungen</a>
+        <a href="#info">Kontakt</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="#impressum">Impressum</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Wilhelm-Kern-Platz 4, 32339 Espelkamp &mdash; Tel: 01573 7309507 &mdash; Mo. bis So. 11:00&ndash;20:00 Uhr</p>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner">
+  <p>
+    Diese Website verwendet technisch notwendige Cookies sowie Google Maps zur Kartendarstellung.
+    Weitere Informationen finden Sie in unserer <a href="#datenschutz">Datenschutzerklarung</a>.
+  </p>
+  <div class="cookie-actions">
+    <button class="cookie-decline" onclick="closeCookieBanner()">Ablehnen</button>
+    <button class="cookie-accept" onclick="acceptCookies()">Akzeptieren</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    if (localStorage.getItem('kh_cookie_consent')) {
+      document.getElementById('cookie-banner').style.display = 'none';
+    }
+  })();
+
+  function acceptCookies() {
+    localStorage.setItem('kh_cookie_consent', 'accepted');
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+
+  function closeCookieBanner() {
+    localStorage.setItem('kh_cookie_consent', 'declined');
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
